@@ -1,3 +1,29 @@
+## [1.1.3] - 2026-12-02
+
+### Changed
+- Updated README for 9/9 platforms, backfilled v1.1.1 in CHANGELOG, and published updated software docs.
+
+## [1.1.2] - 2026-12-02
+
+### Changed
+- **Standalone CI Verification (`.github/workflows/ci.yml`)**:
+  - Set `test_command: "true"` for standalone module packaging builds (runtime integration assertions run in `axil-nd`).
+
+## [1.1.1] - 2026-12-02
+
+### Added
+- **Cross-Platform 9/9 Packaging (`Makefile`, `.github/workflows/ci.yml`)**:
+  - Added Windows MinGW64 link flags (`-lstele`, `-Wl,--export-all-symbols`) and enabled Arch Linux (`pacman`), Windows (`winget` + Scoop), Android (`android-lib`), and iOS (`ios-lib` + SwiftPM XCFramework) packaging alongside `deb`, `apk`, `rpm`, `brew`, and `openbsd`.
+
+## [1.1.0] - 2026-12-02
+
+### Added
+- **Art Variant Decorator Chain (`include/nd/core-types.h`, `include/nd/core.h`, `src/libnd-core.c`, `Makefile`)**: Added `core_art_fn`, `core_art_decorate()`, and `core_art_resolve()` allowing tenant modules to register deterministic art-variant resolvers alongside `core_icon_decorate()`, and installed `<nd/core-types.h>` alongside `<nd/core.h>`.
+
+### Changed
+- **Portable `libstele/mk` Build Modernization (`Makefile`, `Doxyfile`, `.github/workflows/ci.yml`)**: Migrated to `include ttypt/include.mk` via Make search paths, dropped legacy `../mk` fallback, adopted `CFLAGS-LIB`/`CFLAGS-BIN` in `objects-set.mk`, updated `Doxyfile` `@INCLUDE` to `../libstele/mk/Doxyfile`, and added explicit `libstele` packaging dependencies in CI (`faed80d`, `8b50002`, `d73ef55`, `ece6324`, `d9cb539`).
+- Refactored stllog logging comments, removed add-prefix paths, and cleaned dependencies.
+
 ## [1.0.3]
 
 - **Two-Header Architecture (`<nd/core-types.h>`)**:
@@ -9,7 +35,7 @@
 ## [1.0.2]
 
 - **macOS: link with `-undefined dynamic_lookup`.** macOS `ld` rejects
-  undefined symbols in a shared library, but `WARN` needs `qsyslog` — an
+  undefined symbols in a shared library, but `WARN` needs `stllog` — an
   engine-provided function pointer resolved at `dlopen` time (Linux allows
   this by default). `-undefined dynamic_lookup` is the Darwin equivalent, set
   as `LDFLAGS-libnd-core-Darwin` so no other platform is affected.
@@ -20,7 +46,7 @@
   README example follow (`#include <nd/core.h>`).
 - **Packaging brought in line with the other nd modules**: the Makefile takes
   mk's `FOLDER := nd` layout, the explicit `SONAME-libnd-core` and the
-  `-lqsys` link dependency are dropped (`LDLIBS := -lxylem`), and the axil-nd
+  `-lstele` link dependency are dropped (`LDLIBS := -lxylem`), and the axil-nd
   sibling `-I` stays a dev-build convenience.
 
 ## [1.0.0]
